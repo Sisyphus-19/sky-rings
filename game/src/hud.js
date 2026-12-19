@@ -4,7 +4,7 @@ import { headingDeg, stallWarning } from './flight.js';
 import { COURSE } from './world.js';
 import { VIEW } from './render.js';
 
-const PANEL = 'rgba(13,20,38,0.78)';
+const PANEL = 'rgba(8,12,30,0.88)';
 const AMBER = '#ffd166';
 const GREEN = '#37e08b';
 const INK = '#f5f2e4';
@@ -46,7 +46,7 @@ function tape(ctx, x, title, value, unit, step, colour) {
   ctx.moveTo(x + 2, 311); ctx.lineTo(x + 20, 299); ctx.lineTo(x + 20, 323);
   ctx.closePath(); ctx.fill();
   panel(ctx, x + 14, 438, 76, 34, 8);
-  label(ctx, `${Math.round(value)}${unit}`, x + 52, 456, 21, colour);
+  label(ctx, `${Math.round(value)}${unit}`, x + 52, 456, 27, colour);
 }
 
 function compass(ctx, heading) {
@@ -87,13 +87,13 @@ export function drawHud(ctx, game, time) {
   // Score block, top-left; mission block, top-right.
   panel(ctx, 22, 16, 252, 104);
   label(ctx, 'SCORE', 42, 40, 15, AMBER, 'left');
-  label(ctx, String(game.score).padStart(6, '0'), 42, 76, 42, INK, 'left', 900);
+  label(ctx, String(game.score).padStart(6, '0'), 42, 76, 54, INK, 'left', 900);
   label(ctx, `TIME ${formatTime(game.time)}`, 42, 104, 16, '#bcd0ff', 'left');
 
   panel(ctx, VIEW.w - 274, 16, 252, 104);
   const ringLabel = game.ringIndex < COURSE.ringCount
     ? `RING ${game.ringIndex + 1} / ${COURSE.ringCount}` : 'LAND ON THE STRIP';
-  label(ctx, ringLabel, VIEW.w - 42, 44, 26, AMBER, 'right', 900);
+  label(ctx, ringLabel, VIEW.w - 42, 44, 34, AMBER, 'right', 900);
   label(ctx, `${game.ringsHit} clean · best streak ${game.bestStreak}`,
         VIEW.w - 42, 78, 17, INK, 'right');
   label(ctx, game.windLabel, VIEW.w - 42, 103, 15, '#bcd0ff', 'right');
@@ -127,7 +127,7 @@ export function drawHud(ctx, game, time) {
     const a = Math.min(1, (game.messageUntil - time) * 2);
     ctx.save(); ctx.globalAlpha = a;
     panel(ctx, VIEW.w / 2 - 300, 92, 600, 58);
-    label(ctx, game.message, VIEW.w / 2, 122, 30, game.messageColour || AMBER, 'center', 900);
+    label(ctx, game.message, VIEW.w / 2, 122, 38, game.messageColour || AMBER, 'center', 900);
     ctx.restore();
   }
   if (stallWarning(p) && game.mode === 'play' && Math.sin(time * 8) > -0.2) {
@@ -188,7 +188,7 @@ export function formatTime(t) {
 export function drawTitle(ctx, game, time) {
   ctx.fillStyle = 'rgba(10,16,34,0.42)';
   ctx.fillRect(0, 0, VIEW.w, VIEW.h);
-  label(ctx, 'SKY RINGS', VIEW.w / 2, 128, 104, '#fff3cf', 'center', 900);
+  label(ctx, 'SKY RINGS', VIEW.w / 2, 128, 132, '#fff3cf', 'center', 900);
   label(ctx, 'C A N Y O N   F L I G H T', VIEW.w / 2, 192, 30, AMBER, 'center', 800);
   panel(ctx, VIEW.w / 2 - 360, 232, 720, 118);
   label(ctx, 'Thread 12 glowing rings down the canyon at sunset,', VIEW.w / 2, 266, 25, INK);

@@ -24,20 +24,20 @@ const HAZE = [244, 164, 110];
 
 function terrainColour(h, dz) {
   let c;
-  if (h < 14) c = [94, 138, 74];        // valley grass
-  else if (h < 34) c = [128, 150, 78];  // scrub
-  else if (h < 72) c = [176, 118, 70];  // sandstone
-  else if (h < 125) c = [150, 84, 62];  // red rock
-  else c = [112, 78, 84];               // high ridge
+  if (h < 14) c = [46, 160, 67];        // valley grass
+  else if (h < 34) c = [110, 175, 60];  // scrub
+  else if (h < 72) c = [230, 126, 34];  // sandstone
+  else if (h < 125) c = [192, 57, 43];  // red rock
+  else c = [120, 60, 110];               // high ridge
   return css(mix(c, HAZE, Math.min(0.72, dz / 1500)));
 }
 
 function drawSky(ctx, cam, time) {
   const g = ctx.createLinearGradient(0, 0, 0, VIEW.h * 0.72);
-  g.addColorStop(0, '#27407c');
-  g.addColorStop(0.38, '#5d6fb4');
-  g.addColorStop(0.62, '#e08a5e');
-  g.addColorStop(0.82, '#f7b267');
+  g.addColorStop(0, '#16265e');
+  g.addColorStop(0.38, '#4a4fae');
+  g.addColorStop(0.62, '#ff6b35');
+  g.addColorStop(0.82, '#ffb347');
   g.addColorStop(1, '#f9cf8e');
   ctx.fillStyle = g;
   ctx.fillRect(-80, -80, VIEW.w + 160, VIEW.h + 160);
@@ -52,7 +52,7 @@ function drawSky(ctx, cam, time) {
   ctx.fillStyle = glow;
   ctx.fillRect(sunX - 360, sunY - 360, 720, 720);
   ctx.fillStyle = '#fff3cf';
-  ctx.beginPath(); ctx.arc(sunX, sunY, 44, 0, 6.29); ctx.fill();
+  ctx.beginPath(); ctx.arc(sunX, sunY, 52, 0, 6.29); ctx.fill();
 
   // Two silhouette mountain ranges for depth.
   for (const [base, amp, col, par] of [
@@ -100,7 +100,7 @@ function drawTerrain(ctx, cam) {
               project(cam, cx + 13, terrainHeight(cx, z) + 0.6, z)];
     });
     if (river.flat().every(Boolean)) {
-      ctx.fillStyle = `rgba(64,150,190,${Math.max(0.25, 0.9 - rows[r] / 1300)})`;
+      ctx.fillStyle = `rgba(0,180,255,${Math.max(0.25, 0.9 - rows[r] / 1300)})`;
       ctx.beginPath();
       ctx.moveTo(river[0][0].x, river[0][0].y);
       ctx.lineTo(river[0][1].x, river[0][1].y);
@@ -153,9 +153,9 @@ function drawRing(ctx, cam, ring, isNext, time) {
   ctx.save();
   ctx.globalAlpha = done ? 0.45 : 1;
   ctx.strokeStyle = col;
-  ctx.lineWidth = Math.max(2.5, r * 0.085);
+  ctx.lineWidth = Math.max(4, r * 0.14);
   ctx.shadowColor = col;
-  ctx.shadowBlur = isNext ? 26 + Math.sin(time * 5) * 8 : 10;
+  ctx.shadowBlur = isNext ? 44 + Math.sin(time * 5) * 12 : 16;
   ctx.beginPath(); ctx.arc(c.x, c.y, r, 0, 6.29); ctx.stroke();
   ctx.shadowBlur = 0;
   // Corner beacons on the ring so its size reads in a still frame.
@@ -247,7 +247,7 @@ export function drawPlane(ctx, game, time) {
   ctx.save();
   ctx.translate(cx, cy);
   ctx.rotate(p.bank * 0.92);
-  const S = 1.0;
+  const S = 1.30;
   ctx.scale(S, S);
 
   // Soft shadow far below is skipped; exhaust shimmer instead.
@@ -279,7 +279,7 @@ export function drawPlane(ctx, game, time) {
   ctx.lineTo(206, 44); ctx.lineTo(48, 22); ctx.lineTo(-48, 22); ctx.lineTo(-206, 44);
   ctx.closePath(); ctx.fill();
   ctx.strokeStyle = 'rgba(90,80,60,0.35)'; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillStyle = '#f26430';
+  ctx.fillStyle = '#ff2e63';
   ctx.beginPath(); ctx.moveTo(-218, 26); ctx.lineTo(-168, 17); ctx.lineTo(-162, 36); ctx.lineTo(-206, 44); ctx.closePath(); ctx.fill();
   ctx.beginPath(); ctx.moveTo(218, 26); ctx.lineTo(168, 17); ctx.lineTo(162, 36); ctx.lineTo(206, 44); ctx.closePath(); ctx.fill();
   ctx.fillStyle = '#d9d2ba';
